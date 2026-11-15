@@ -1,0 +1,7 @@
+Outcome,Group,Schoenfeld χ²,P
+All-cause,MGIP,0.02,0.88
+All-cause,MS-MGUS,0.83,0.36
+Heart disease,MGIP,0.24,0.62
+Heart disease,MS-MGUS,1.7,0.19
+Malignant neoplasms,MGIP,1.4,0.24
+Malignant neoplasms,MS-MGUS,0.02,0.9

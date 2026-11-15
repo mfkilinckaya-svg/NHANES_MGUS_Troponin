@@ -1,0 +1,15 @@
+Cause of death,Group,Events (all groups),HR (95% CI),P,q (BH)
+Heart disease,MGIP,855,1.01 (0.84–1.23),0.893,0.909
+Heart disease,MS-MGUS,855,1.11 (0.92–1.35),0.275,0.642
+Malignant neoplasms,MGIP,678,1.08 (0.87–1.35),0.463,0.909
+Malignant neoplasms,MS-MGUS,678,1.66 (1.21–2.28),0.00218,0.0261
+Chronic lower respiratory,MGIP,180,1.90 (1.22–2.97),0.0056,0.0261
+Chronic lower respiratory,MS-MGUS,180,1.70 (1.06–2.74),0.0291,0.102
+Cerebrovascular,MGIP,190,0.94 (0.58–1.51),0.779,0.909
+Cerebrovascular,MS-MGUS,190,0.95 (0.59–1.52),0.828,0.909
+Alzheimer,MGIP,152,1.03 (0.63–1.67),0.909,0.909
+Alzheimer,MS-MGUS,152,1.49 (0.34–6.65),0.591,0.909
+Influenza & pneumonia,MGIP,68,2.42 (1.33–4.42),0.00491,0.0261
+Influenza & pneumonia,MS-MGUS,68,1.76 (0.71–4.38),0.217,0.609
+All other causes,MGIP,786,1.06 (0.83–1.36),0.63,0.909
+All other causes,MS-MGUS,786,1.04 (0.81–1.32),0.767,0.909

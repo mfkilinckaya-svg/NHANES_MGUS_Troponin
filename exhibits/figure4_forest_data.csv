@@ -1,0 +1,11 @@
+Outcome,Group,HR,lo,hi,Method
+All-cause,MGIP,1.09,0.98,1.22,Cox HR
+All-cause,MGUS,1.21,1.06,1.39,Cox HR
+Heart disease,MGIP,1.01,0.84,1.23,Cox HR
+Heart disease,MGUS,1.11,0.92,1.35,Cox HR
+Cancer,MGIP,1.08,0.87,1.35,Cox HR
+Cancer,MGUS,1.66,1.21,2.28,Cox HR
+Cancer,MGIP,1.06,0.84,1.33,Fine–Gray subdistribution HR
+Cancer,MGUS,1.58,1.16,2.15,Fine–Gray subdistribution HR
+Heart disease,MGIP,0.97,0.77,1.23,Fine–Gray subdistribution HR
+Heart disease,MGUS,1.02,0.76,1.37,Fine–Gray subdistribution HR

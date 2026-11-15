@@ -1,0 +1,24 @@
+key,label,n
+start,Participants aged ≥40 y in the NHANES 1999–2004 MS file,9145
+excl_ms,No valid mass-spectrometry result,1339
+ms,Valid mass-spectrometry classification,7806
+neg,MS-negative,3974
+mgip,MGIP,2720
+mgus,MS-MGUS,1112
+excl_cov,"Missing covariates (eGFR, hypertension, diabetes, CVD)",233
+bm,"Biomarker analysis, complete covariates",7573
+bm_min,"Per-assay n, minimum",7398
+bm_max,"Per-assay n, maximum",7542
+bm_hs-cTnT,n with hs-cTnT result,7535
+bm_Abbott,n with Abbott result,7539
+bm_Siemens,n with Siemens result,7398
+bm_Ortho,n with Ortho result,7542
+bm_NT-proBNP,n with NT-proBNP result,7528
+excl_mort,Not eligible for mortality linkage or no follow-up,11
+mort_linked,Linked mortality data,7795
+excl_mortcov,Missing covariates,230
+mort,Mortality analysis,7565
+deaths,"Deaths, all causes",3197
+deaths_heart,Heart-disease deaths,855
+deaths_cancer,Cancer deaths,678
+fu_median,"Median follow-up, years (x10)",162

@@ -11,7 +11,6 @@ Girdi : 01 numaralı scriptin ürettiği analiz veri seti + mortalite dosyaları
 import sys, numpy as np, pandas as pd
 from scipy import stats
 from lifelines import CoxPHFitter
-from nhanes_tools import design_cox, read_mortality
 import warnings
 # lifelines, survey ağırlıkları tam sayı olmadığı için 'naive variance biased' uyarısı verir.
 # Bizi etkilemez: varyansı design_cox içinde kendimiz (strata + PSU) hesaplıyoruz.
@@ -19,7 +18,7 @@ warnings.filterwarnings("ignore", message="It appears your weights are not integ
 
 A, RAW, O = sys.argv[1:4]
 d = pd.read_csv(A)
-d["w"] = d.WTSSCB2Y / 3          # 3 döngü (6 yıl) birleştiği için ağırlık 3'e bölünür
+d["w"] = d.w6          # combined six-year weight from step 01
 GR = ["Negative", "MGIP", "MGUS"]
 
 # ---------------------------------------------------------------------------
@@ -56,8 +55,8 @@ for g in GR:
     for k, lab in race_lab.items():
         r[f"Race/ethnicity: {lab}, %"] = f"{w_pct(x.race == k, w):.1f}"
     r["eGFR, mL/min/1.73 m², median (IQR)"] = med_iqr(x.egfr, w, 0)
-    r["Hypertension, %"] = f"{w_pct(x.htn == 1, w):.1f}"
-    r["Diabetes, %"] = f"{w_pct(x.dm == 1, w):.1f}"
+    r["Hypertension, %"] = f"{w_pct((x.htn == 1).where(x.htn.notna()), w):.1f}"
+    r["Diabetes, %"] = f"{w_pct((x.dm == 1).where(x.dm.notna()), w):.1f}"
     r["Cardiovascular disease, %"] = f"{w_pct(x.cvd == 1, w):.1f}"
     if g != "Negative":
         r["M-protein, g/L, median (IQR)"] = med_iqr(x.SSMSMAX, w, 2)
@@ -83,7 +82,10 @@ t1.to_csv(f"{O}/table1_characteristics.csv")
 # ---------------------------------------------------------------------------
 # 2) Mortalite verisini hazırla (Table 2, Figure 1 ve Figure 4 için)
 # ---------------------------------------------------------------------------
-mo = read_mortality(RAW)
+mo = pd.concat([pd.read_fwf(f"{RAW}/NHANES_{f}_MORT_2019_PUBLIC.dat",
+                colspecs=[(0, 14), (14, 15), (15, 16), (16, 19), (45, 48)],
+                names=["SEQN", "elig", "mortstat", "ucod", "permth_exm"], na_values=["."], dtype=str)
+                for f in ["1999_2000", "2001_2002", "2003_2004"]]).apply(pd.to_numeric, errors="coerce")
 s = d.merge(mo, on="SEQN")
 s = s[(s.elig == 1) & (s.permth_exm > 0)].copy()
 s["t"] = s.permth_exm / 12                                  # takip süresi (yıl)
@@ -103,12 +105,40 @@ base = ["age10", "age2", "female"] + [k for k in c if k.startswith(("race_", "cy
 models = {"Model 1": base,
           "Model 2": base + ["lnegfr", "htn", "dm", "cvd"],
           "Model 3": base + ["lnegfr", "htn", "dm", "cvd", "ln_bnp", "ln_tnt"]}
+def design_cox(x, ev, cov, terms=("MGIP", "MGUS")):
+    """Ağırlıklı Cox + survey tasarımına dayalı (Taylor) varyans.
+    1) Cox modeli survey ağırlığıyla kurulur (nokta tahmini = HR).
+    2) Her kişinin skor artığı × varyans matrisi = o kişinin katsayıya 'katkısı'.
+    3) Katkılar PSU'larda toplanır; aynı strata içindeki PSU'lar arasındaki farktan varyans hesaplanır.
+    4) Güven aralığı t dağılımıyla, serbestlik derecesi = PSU sayısı − strata sayısı (NHANES standardı).
+    05_robustness.py'deki svy_cox ile aynı yöntem; makaledeki tüm HR'lar bu yöntemle verilir."""
+    X = x[["t", ev, "w", "MGIP", "MGUS"] + cov]
+    f = CoxPHFitter().fit(X, "t", ev, weights_col="w")
+    U = f.compute_residuals(X, "score")                       # kişi başına skor artıkları
+    D = U.values @ f.variance_matrix_.loc[U.columns, U.columns].values
+    g = pd.DataFrame(D, index=U.index, columns=U.columns)
+    g["h"] = x.loc[U.index, "SDMVSTRA"].values; g["psu"] = x.loc[U.index, "SDMVPSU"].values
+    tot = g.groupby(["h", "psu"]).sum().reset_index()           # PSU toplamları
+    V = np.zeros((len(U.columns),) * 2)
+    for _, gg in tot.groupby("h"):                              # strata içi varyans
+        z = gg[U.columns].values; nh = len(z)
+        if nh > 1:
+            zc = z - z.mean(0); V += nh / (nh - 1) * zc.T @ zc
+    dfree = len(tot) - tot.h.nunique()
+    q = stats.t.ppf(0.975, dfree)
+    res = {}
+    for tm in terms:
+        i = list(U.columns).index(tm); b = f.params_[tm]; se = np.sqrt(V[i, i])
+        res[tm] = (np.exp(b), np.exp(b - q * se), np.exp(b + q * se), 2 * stats.t.sf(abs(b / se), dfree))
+    return res
+
+
 rows = []
 for out, lab in [("all", "All-cause"), (1, "Heart disease"), (2, "Cancer")]:
     c["ev"] = ((c.cause > 0) if out == "all" else (c.cause == out)).astype(int)
     for mname, cov in models.items():
         x = c[["t", "ev", "w", "SDMVSTRA", "SDMVPSU", "MGIP", "MGUS"] + cov].dropna()
-        res, _, _ = design_cox(x, cov, ["MGIP", "MGUS"])   # nhanes_tools: ağırlıklı Cox + tasarıma dayalı varyans
+        res = design_cox(x, "ev", cov)
         for g in ["MGIP", "MGUS"]:
             hr, lo, hi, pv = res[g]
             rows.append({"Outcome": lab, "Model": mname, "Group": g, "n": len(x), "Events": int(x.ev.sum()),

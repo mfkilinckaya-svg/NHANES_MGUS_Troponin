@@ -6,7 +6,7 @@ from patsy import dmatrices
 from scipy import stats
 from nhanes_tools import svy_ols as svy   # ortak yapı taşı
 A,O=sys.argv[1:3]
-d=pd.read_csv(A); d["grp"]=pd.Categorical(d.grp,["Negative","MGIP","MGUS"]); d["w6"]=d.WTSSCB2Y/3
+d=pd.read_csv(A); d["grp"]=pd.Categorical(d.grp,["Negative","MGIP","MGUS"])
 url={"SSTNT":(14,21),"SSTNIA":(6,19),"SSTNIS":(19,74),"SSTNIO":(2,7)}   # (female, male) ng/L, NHANES healthy reference
 nm={"SSTNT":"hs-cTnT (Roche)","SSTNIA":"hs-cTnI (Abbott)","SSTNIS":"hs-cTnI (Siemens)","SSTNIO":"hs-cTnI (Ortho)"}
 cov="age + I(age**2) + female + C(race) + np.log(egfr) + htn + dm + cvd + C(cycle)"

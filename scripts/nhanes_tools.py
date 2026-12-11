@@ -49,6 +49,7 @@ def _strata_psu_variance(D, strata, psu):
 def svy_ols(formula, data, w="w6"):
     """Survey ağırlıklı doğrusal model (sandviç varyans, strata + PSU).
     Dönüş: DataFrame (index = model terimleri; sütunlar b, lo, hi, p). r.attrs['n'] = gözlem sayısı."""
+    data = data.loc[data[w].notna() & (data[w] > 0)].copy()
     y, X = dmatrices(formula, data, return_type="dataframe"); dd = data.loc[y.index]; W = dd[w].values
     bread = np.linalg.inv(X.T.values @ (X.values * W[:, None]))
     beta = bread @ (X.T.values @ (W * y.values[:, 0])); e = y.values[:, 0] - X.values @ beta

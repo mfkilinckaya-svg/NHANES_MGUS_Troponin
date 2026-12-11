@@ -1,26 +1,26 @@
 ,Negative,MGIP,MGUS
 n (unweighted),3974,2720,1112
-"Age, years, mean",53.9,58.7,64.7
-"Female, %",53.8,52.3,51.4
-"Race/ethnicity: Non-Hispanic White, %",75.0,80.1,78.0
-"Race/ethnicity: Non-Hispanic Black, %",9.7,9.0,12.4
-"Race/ethnicity: Mexican American, %",5.4,3.6,3.3
-"Race/ethnicity: Other Hispanic, %",5.6,3.5,3.8
-"Race/ethnicity: Other, %",4.3,3.8,2.4
-"eGFR, mL/min/1.73 m², median (IQR)",103 (91–113),99 (83–109),89 (72–103)
-"Hypertension, %",33.4,43.5,43.6
-"Diabetes, %",8.9,11.8,12.5
-"Cardiovascular disease, %",9.6,14.7,17.8
+"Age, years, mean",54.0,59.0,65.0
+"Female, %",54.2,52.9,51.6
+"Race/ethnicity: Non-Hispanic White, %",74.8,80.1,78.1
+"Race/ethnicity: Non-Hispanic Black, %",9.8,9.2,12.4
+"Race/ethnicity: Mexican American, %",5.5,3.6,3.3
+"Race/ethnicity: Other Hispanic, %",5.7,3.3,3.8
+"Race/ethnicity: Other, %",4.3,3.7,2.3
+"eGFR, mL/min/1.73 m², median (IQR)",103 (90–112),99 (83–109),89 (71–103)
+"Hypertension, %",33.6,43.7,44.0
+"Diabetes, %",9.1,12.1,12.5
+"Cardiovascular disease, %",9.7,14.8,18.1
 "M-protein, g/L, median (IQR)",—,0.04 (0.03–0.08),0.41 (0.27–0.84)
-"Dominant peak IgG, %",—,10.1,71.4
-"Dominant peak IgA, %",—,16.9,12.5
-"Dominant peak IgM, %",—,72.9,16.1
-"Light chain kappa, %",—,2.8,36.6
-"Light chain lambda, %",—,6.6,34.4
-"Light chain not reported, %",—,90.6,29.0
-"FLC ratio, median (IQR)",1.24 (1.08–1.43),1.24 (1.07–1.42),1.29 (1.05–1.56)
-"hs-cTnT (Roche), ng/L, median (IQR)",5.7 (4.1–8.3),6.8 (4.5–10.4),8.3 (5.5–14.3)
-"hs-cTnI (Abbott), ng/L, median (IQR)",1.9 (1.3–3.0),2.3 (1.5–3.8),2.7 (1.8–4.8)
-"hs-cTnI (Siemens), ng/L, median (IQR)",2.9 (1.6–5.0),3.4 (1.8–6.2),4.0 (2.2–7.4)
-"hs-cTnI (Ortho), ng/L, median (IQR)",0.52 (0.19–1.09),0.68 (0.27–1.51),1.01 (0.39–2.23)
-"NT-proBNP, ng/L, median (IQR)",54 (27–110),72 (36–163),97 (43–267)
+"Dominant peak IgG, %",—,10.2,71.2
+"Dominant peak IgA, %",—,17.0,12.4
+"Dominant peak IgM, %",—,72.8,16.4
+"Light chain kappa, %",—,2.8,36.5
+"Light chain lambda, %",—,6.7,34.3
+"Light chain not reported, %",—,90.5,29.2
+"FLC ratio, median (IQR)",1.24 (1.08–1.43),1.24 (1.07–1.42),1.29 (1.05–1.57)
+"hs-cTnT (Roche), ng/L, median (IQR)",5.7 (4.1–8.3),6.8 (4.5–10.5),8.4 (5.6–14.6)
+"hs-cTnI (Abbott), ng/L, median (IQR)",1.9 (1.3–3.0),2.3 (1.5–3.8),2.8 (1.8–4.8)
+"hs-cTnI (Siemens), ng/L, median (IQR)",2.9 (1.6–5.0),3.4 (1.8–6.2),4.1 (2.3–7.5)
+"hs-cTnI (Ortho), ng/L, median (IQR)",0.52 (0.19–1.11),0.69 (0.27–1.54),1.05 (0.40–2.28)
+"NT-proBNP, ng/L, median (IQR)",54 (27–111),73 (36–166),99 (44–273)

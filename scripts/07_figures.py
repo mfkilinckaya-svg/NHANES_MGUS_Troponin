@@ -8,7 +8,7 @@ from scipy import stats
 from nhanes_tools import svy_ols
 A,O=sys.argv[1:3]
 BLUE="#0072B2"; GREY="#8C8C8C"      # Figure 4 ile aynı mavi
-d=pd.read_csv(A); d["grp"]=pd.Categorical(d.grp,["Negative","MGIP","MGUS"]); d["w6"]=d.WTSSCB2Y/3
+d=pd.read_csv(A); d["grp"]=pd.Categorical(d.grp,["Negative","MGIP","MGUS"])
 plt.rcParams.update({"font.family":["Arial","DejaVu Sans"],"font.size":8,"axes.linewidth":0.6,"xtick.major.width":0.6,"ytick.major.width":0.6})
 cov="age + I(age**2) + female + C(race) + np.log(egfr) + htn + dm + cvd + C(cycle)"
 bm=[("SSTNT","hs-cTnT (Roche)"),("SSTNIA","hs-cTnI (Abbott)"),("SSTNIS","hs-cTnI (Siemens)"),("SSTNIO","hs-cTnI (Ortho)"),("SSBNP","NT-proBNP")]

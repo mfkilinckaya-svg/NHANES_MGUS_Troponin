@@ -81,7 +81,7 @@ C2 = COV2.format(e="egfr")
 lc = [c for c in d.columns if c.startswith("SSMSP") and c.endswith("LC")]
 d["msl"] = d[lc].round().isin([2, 3]).any(axis=1).astype(int); s["msl"] = s[lc].round().isin([2, 3]).any(axis=1).astype(int)
 dc = d.dropna(subset=["htn", "dm", "cvd", "egfr"])
-def mec(x): x = x.copy(); x["w"] = x.WTMEC2YR / 3; return x
+def mec(x): x = x.copy(); x["w"] = x.wmec; return x
 rows = []
 def add(label, bmd=None, bmcov=C2, md=None, egfr="egfr", life=False):
     r = {"Analysis": label}
@@ -155,7 +155,7 @@ def table(title, df, note=None):
     for c in t.rows[-1].cells: border(c, "bottom")
     if note: q = doc.add_paragraph(); q.paragraph_format.space_before = Pt(3); q.add_run(note).font.size = Pt(8)
     doc.add_paragraph()
-W = ("All estimates are survey-weighted (WTSSCB2Y/3) with design-based variance (strata and primary sampling units, "
+W = ("All estimates are survey-weighted (combined six-year cardiac biomarker weight) with design-based variance (strata and primary sampling units, "
      "t distribution with 44 df) and adjusted as model 2 (age, age², sex, race and ethnicity, cycle, ln eGFR, hypertension, diabetes, cardiovascular disease) unless stated.")
 table("Supplemental Table 1. Weighted prevalence of hs-cTn above the sex-specific 99th percentile (McEvoy 2023) and adjusted prevalence differences versus MS-negative participants.",
       s1, W + " pp, percentage points (linear probability model).")

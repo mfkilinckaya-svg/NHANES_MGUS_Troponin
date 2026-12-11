@@ -8,10 +8,10 @@ d=pd.read_csv(A); d["grp"]=pd.Categorical(d.grp,["Negative","MGIP","MGUS"])
 L=[]; p=L.append
 # ---------- design-based OLS ----------
 cov="age + I(age**2) + female + C(race) + np.log(egfr) + htn + dm + cvd + C(cycle)"
-d["w6"]=d.WTSSCB2Y/3; d["wmec"]=d.WTMEC2YR/3
+assert "wmec" in d
 bm={"SSTNT":"hs-cTnT (Roche)","SSTNIA":"hs-cTnI (Abbott)","SSTNIS":"hs-cTnI (Siemens)","SSTNIO":"hs-cTnI (Ortho)","SSBNP":"NT-proBNP"}
 p("# Step 3 · survey-weighted models and mortality\n")
-p("## 3a. Weighted prevalence of elevated biomarkers (%, weight WTSSCB2Y/3)")
+p("## 3a. Weighted prevalence of elevated biomarkers (%, combined six-year cardiac biomarker weight)")
 rows={}
 for g,x in d.groupby("grp",observed=True):
     r={}
@@ -43,7 +43,7 @@ base=["age","age2","female"]+racec+cycc; clin=base+["lnegfr","htn","dm","cvd"]
 s["ln_bnp"]=s.ln_SSBNP; s["ln_tnt"]=s.ln_SSTNT
 p(f"\n## 3c. Linked mortality (NDI through 31 Dec 2019)\nEligible with follow-up: {len(s)}; median follow-up {s.t.median():.1f} y; deaths {int(s.death.sum())}; heart-disease deaths {int(s.cvdeath.sum())}.")
 p(pd.crosstab(s.grp,[s.death],margins=True).rename(columns={0:"alive",1:"dead"}).to_markdown())
-p("\nWeighted Cox (WTSSCB2Y/3), robust SE clustered on stratum×PSU. HR vs Negative.")
+p("\nWeighted Cox (combined six-year cardiac biomarker weight), robust SE clustered on stratum×PSU. HR vs Negative.")
 res=[]
 for out,lab in [("death","All-cause"),("cvdeath","Heart disease")]:
     for spec,cv in [("M1 age/sex/race/cycle",base),("M2 + eGFRcys, HTN, DM, CVD",clin),("M3 + ln NT-proBNP + ln hs-cTnT",clin+["ln_bnp","ln_tnt"])]:

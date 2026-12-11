@@ -11,7 +11,7 @@ d=pd.read_csv(A)
 m=read_mortality(RAW)
 s=d.merge(m,on="SEQN"); s=s[(s.elig==1)&s.permth_exm.notna()&(s.permth_exm>0)].copy()
 s["t"]=s.permth_exm/12; s["MGIP"]=(s.grp=="MGIP").astype(int); s["MGUS"]=(s.grp=="MGUS").astype(int)
-s["lnegfr"]=np.log(s.egfr); s["age2"]=(s.age-60)**2/100; s["age"]=s.age/10; s["w6"]=s.WTSSCB2Y/3; s["clu"]=s.SDMVSTRA*10+s.SDMVPSU
+s["lnegfr"]=np.log(s.egfr); s["age2"]=(s.age-60)**2/100; s["age"]=s.age/10; s["clu"]=s.SDMVSTRA*10+s.SDMVPSU
 s["death"]=s.mortstat
 s=pd.get_dummies(s,columns=["race","cycle"],drop_first=True,dtype=int)
 cv=["age","age2","female","lnegfr","htn","dm","cvd"]+[c for c in s if c.startswith(("race_","cycle_"))]

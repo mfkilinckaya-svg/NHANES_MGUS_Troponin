@@ -14,7 +14,7 @@ q=cat(["BPQ","BPQ_B","BPQ_C"])[["SEQN","BPQ020"]].merge(cat(["DIQ","DIQ_B","DIQ_
 a=pd.read_csv(A)
 full=mg.merge(dem,on="SEQN",how="left").merge(cr,on="SEQN",how="left").merge(q,on="SEQN",how="left")
 cov="age + I(age**2) + female + C(race) + C(cyc) + htn + dm + cvd"
-need=["egfr","htn","dm","cvd","SSTNT","SSBNP","WTSSCB2Y"]
+need=["egfr","htn","dm","cvd","SSTNT","SSBNP","w6"]
 inc=set(a.dropna(subset=need).SEQN)
 full["included"]=full.SEQN.isin(inc).astype(int)
 full["age"]=full.RIDAGEYR; full["female"]=(full.RIAGENDR==2).astype(int); full["race"]=full.RIDRETH1.astype(int).astype(str); full["cyc"]=full.SDDSRVYR.astype(int).astype(str)
@@ -30,7 +30,7 @@ p(orr.round(3).to_markdown())
 pinc=full[["SEQN","p_inc"]]
 d=a.merge(pinc,on="SEQN",how="left")
 d["ipw"]=1/d.p_inc; d["ipw"]=d.ipw.clip(upper=d.ipw.quantile(.99)); d["ipw"]/=d.ipw.mean()
-d["w6"]=d.WTSSCB2Y/3; d["w6ipw"]=d.w6*d.ipw
+d["w6ipw"]=d.w6*d.ipw
 p(f"Stabilised IPW: median {d.ipw.median():.2f}, range {d.ipw.min():.2f}–{d.ipw.max():.2f} (truncated at 99th pct).")
 # ---------- design-based OLS (copied from step 3) ----------
 from patsy import dmatrices

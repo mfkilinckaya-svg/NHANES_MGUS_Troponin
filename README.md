@@ -1,81 +1,43 @@
-# MS-detected monoclonal gammopathy, high-sensitivity cardiac troponins and NT-proBNP (NHANES 1999–2004)
+# Cardiac biomarkers and mortality in adults with mass spectrometry-detected monoclonal gammopathy
 
-Analysis code for the manuscript:
+Analysis code for the revised manuscript intended for Medicina Clínica. NHANES 1999–2004 participants aged 40 years or older; mortality linkage through 2019.
 
-> Kilinckaya MF. *Mass spectrometry–detected monoclonal gammopathy, high-sensitivity cardiac troponins and NT-proBNP in US adults: assay agreement and long-term mortality.* (submitted to *Clinical Chemistry*)
+## Current version — 11 December 2026
 
-The study links NHANES 1999–2004 mass spectrometry M-protein results (SSMGMS) with four high-sensitivity cardiac troponin assays (Roche hs-cTnT; Abbott, Siemens and Ortho hs-cTnI), NT-proBNP and mortality through 31 December 2019, in participants aged ≥40 years.
+The six-year survey weights have been corrected: for 1999–2000 and 2001–2002, use WTSSCB4Y × 2/3; for 2003–2004, use WTSSCB2Y × 1/3. The corresponding MEC weights are WTMEC4YR × 2/3 and WTMEC2YR × 1/3. Step 01 constructs these weights once, and downstream scripts use the derived weights.
 
-## Data
+CDC guidance: https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx
 
-All data are public and are **not** included in this repository.
-`raw/urls.txt` lists every file used (NHANES 1999–2004 data files and the 2019 public-use linked mortality files).
-Download them into `raw/` with:
+The revised pipeline ran successfully on the author's Mac on 10 December 2026. The R/Python comparison in exhibits/R_vs_Python.csv shows matching point estimates to the reported precision for ten biomarker and six mortality comparisons. For the revised manuscript's primary mortality results, use the R survey confidence intervals. Not every secondary analysis was independently replicated in R.
+
+**Historical results:** legacy_2026-11-15/ contains the previous output files and script guide, retained for provenance only. Their weights and results are superseded. Do not use them to reproduce the revised manuscript. The full corrected output set can be regenerated locally; only selected corrected aggregate outputs are included in this commit.
+
+## Data and dependencies
+
+Public NHANES raw data are not included. Download the listed files using:
 
 ```bash
 bash scripts/00_download_data.sh
-```
-
-## Requirements
-
-- Python 3.10 or later with the packages in `requirements.txt`
-- R 4.x with the `survey` and `survival` packages (only for the independent check in `scripts/15_R_check.R`)
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Running the analysis
+Install R and its survey and survival packages. The verified R run used R 4.6.1, survey 4.5 and survival 3.8.12. The Python environment used Python 3.14; see requirements-lock.txt for the original dependency snapshot (the corrected run's installed versions were not separately locked).
+
+## Reproduce the analysis
 
 ```bash
-bash run_all.sh
+source .venv/bin/activate
+bash run_revision.sh
 ```
 
-This runs every step from the raw files and writes results to `output_crcys2021/` (primary analysis, CKD-EPI 2021 creatinine–cystatin C eGFR), `output_cys2012/` (sensitivity analysis, CKD-EPI 2012 cystatin C eGFR), `figures/` and `exhibits/`. A full run takes several minutes on a laptop; step 06 alone takes 2–3 minutes.
+The runner executes the primary creatinine–cystatin C analysis, cystatin C sensitivity analysis, exhibits, and independent R verification. Results are written to output_crcys2021/, output_cys2012/, exhibits/, figures/ and revision_logs/. The original analysis figure numbering and table scripts are retained; the clinical manuscript uses a selected and reformatted subset. The R comparison is the authoritative source for the primary mortality CIs, not the Python-only generated Table2.
 
-The R check is run separately:
+## Interpretation and limitations
 
-```bash
-Rscript scripts/15_R_check.R output_crcys2021/analytic_dataset.csv raw exhibits
-```
-
-## Scripts
-
-| Script | What it does | Manuscript |
-|---|---|---|
-| `00_download_data.sh` | Downloads the public data files | — |
-| `01_merge_describe.py` | Merges files, derives eGFR, covariates and MS groups; descriptive statistics | Table 1 |
-| `02_loq_sensitivity.py` | Inter-assay ratios by limit-of-quantification restriction (initial checks) | — |
-| `03_weighted_mortality.py` | Survey-weighted biomarker models and Cox models | Results |
-| `04_cause_specific.py` | Cause-specific mortality with false-discovery-rate control | Suppl. Table 3 |
-| `05_robustness.py` | Design-based variance, Schoenfeld tests, period-specific hazard ratios | Suppl. Table 3 |
-| `06_finegray_ipw.py` | Inverse-probability-of-inclusion weights; Fine–Gray competing-risk models | Figure 4 |
-| `07_figures.py` | Figures 2 and 3 | Figures 2–3 |
-| `08_elevation_nhanes_url.py` | Elevation above sex-specific 99th percentiles | Suppl. Table 1 |
-| `09_exent_loq_sensitivity.py` | MGIP by isotype; glycosylated light-chain peaks excluded | Suppl. Table 4 |
-| `10_exhibit_data.py` | Data for Tables 1–2 and Figure 1 | Tables 1–2, Figure 1 |
-| `11_table1_docx.py`, `14_table2_docx.py` | Word versions of Tables 1 and 2 | Tables 1–2 |
-| `12_figure4_forest.py`, `13_figure1_flow.py` | Figures 4 and 1 | Figures 1, 4 |
-| `15_R_check.R` | Independent replication of key estimates in R (`survey`, `survival`) | Methods |
-| `16_reviewer_analyses.py` | Lifestyle adjustment, 2-year exclusion, creatinine eGFR, stricter MS-MGUS definitions, assay ratios, analytical discordance | Results, Suppl. Tables 2 and 4 |
-| `17_supplement.py` | Supplemental Tables 1–4 (Word and CSV) | Supplement |
-| `nhanes_tools.py` | Shared functions: survey-weighted regression and Cox models with design-based (Taylor linearization) variance | — |
-
-`SCRIPTLER_REHBERI.md` is a detailed guide to the scripts and methods (in Turkish).
-
-## Methods in brief
-
-- Weights: surplus cardiac-biomarker weights `WTSSCB2Y/3` (6-year combined sample); MEC weights as sensitivity analysis.
-- Variance: Taylor linearization with strata (`SDMVSTRA`) and primary sampling units (`SDMVPSU`); *t* distribution with 44 degrees of freedom.
-- Biomarkers: log-transformed; results as % difference in geometric mean versus MS-negative participants.
-- Mortality: survey-weighted Cox models (models 1–3, plus a lifestyle model); Fine–Gray models with inverse-probability-of-censoring × survey weights.
+Some exploratory rare-cause mortality models (diabetes and kidney disease) showed numerical convergence problems. An additional inclusion-weight model produced an unstable interval; period-specific mortality estimates require caution. These are not relied upon in the revised manuscript. Check numerical warnings and generated outputs before using any secondary estimates. This is an observational secondary analysis; MS-MGUS is a laboratory category, not a confirmed clinical diagnosis.
 
 ## License
 
-Code: MIT (see `LICENSE`). NHANES data are public-domain data from the US National Center for Health Statistics.
-
-## Contact
-
-Muhammed F. Kilinckaya — Department of Medical Biochemistry, Helse Møre og Romsdal Hospital Trust, Norway — ORCID [0000-0002-0815-5467](https://orcid.org/0000-0002-0815-5467)
+MIT for code (LICENSE). Raw and participant-level derived data are excluded. Repository visibility remains private.

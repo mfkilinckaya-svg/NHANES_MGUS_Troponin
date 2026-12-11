@@ -7,7 +7,7 @@ from scipy import stats
 from lifelines import CoxPHFitter
 from nhanes_tools import svy_ols as svy, read_mortality   # ortak yapı taşı
 A,RAW,O=sys.argv[1:4]
-d=pd.read_csv(A); d["w6"]=d.WTSSCB2Y/3
+d=pd.read_csv(A)
 cov="age + I(age**2) + female + C(race) + np.log(egfr) + htn + dm + cvd + C(cycle)"
 bm={"SSTNT":"hs-cTnT (Roche)","SSTNIA":"hs-cTnI (Abbott)","SSTNIS":"hs-cTnI (Siemens)","SSTNIO":"hs-cTnI (Ortho)","SSBNP":"NT-proBNP"}
 # (a) groups

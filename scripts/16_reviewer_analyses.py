@@ -31,8 +31,8 @@ A, RAW, O = sys.argv[1:4]
 L = []; p = L.append
 
 d = pd.read_csv(A)
-d = d[d.WTSSCB2Y.notna()].copy()
-d["w"] = d.WTSSCB2Y / 3
+d = d[d.w6.notna()].copy()
+d["w"] = d.w6
 d["grp"] = pd.Categorical(d.grp, ["Negative", "MGIP", "MGUS"])
 d["pircat"] = pd.cut(d.pir, [-1, 1.3, 3.5, 99], labels=["<1.3", "1.3-3.5", ">3.5"]).astype(object).fillna("missing")
 

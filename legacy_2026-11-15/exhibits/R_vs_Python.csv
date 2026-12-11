@@ -1,0 +1,17 @@
+"analysis","outcome","group","R_est","R_lo","R_hi","Py_est","Py_lo","Py_hi","diff_est"
+"Biomarker % difference","hs-cTnT (Roche)","MGIP",-1.54,-4.72,1.74,-1.54,-4.72,1.74,0
+"Biomarker % difference","hs-cTnT (Roche)","MGUS",1.6,-2.33,5.69,1.6,-2.33,5.69,0
+"Biomarker % difference","hs-cTnI (Abbott)","MGIP",4.06,0.13,8.15,4.06,0.13,8.15,0
+"Biomarker % difference","hs-cTnI (Abbott)","MGUS",-0.22,-5.13,4.95,-0.22,-5.13,4.95,0
+"Biomarker % difference","hs-cTnI (Siemens)","MGIP",0.46,-10.22,12.42,0.46,-10.22,12.42,0
+"Biomarker % difference","hs-cTnI (Siemens)","MGUS",-6.08,-16.72,5.92,-6.08,-16.72,5.92,0
+"Biomarker % difference","hs-cTnI (Ortho)","MGIP",-4.17,-14.41,7.3,-4.17,-14.41,7.3,0
+"Biomarker % difference","hs-cTnI (Ortho)","MGUS",-1.97,-15.76,14.08,-1.97,-15.76,14.08,0
+"Biomarker % difference","NT-proBNP","MGIP",8.26,0.75,16.34,8.26,0.75,16.34,0
+"Biomarker % difference","NT-proBNP","MGUS",8.7,0.79,17.24,8.7,0.79,17.24,0
+"Mortality HR, Model 2","All-cause","MGIP",1.09,0.97,1.22,1.09,0.98,1.22,0
+"Mortality HR, Model 2","All-cause","MGUS",1.21,1.06,1.38,1.21,1.06,1.39,0
+"Mortality HR, Model 2","Cancer","MGIP",1.08,0.88,1.33,1.08,0.87,1.35,0
+"Mortality HR, Model 2","Cancer","MGUS",1.66,1.24,2.23,1.66,1.21,2.28,0
+"Mortality HR, Model 2","Heart disease","MGIP",1.01,0.83,1.24,1.01,0.84,1.23,0
+"Mortality HR, Model 2","Heart disease","MGUS",1.11,0.9,1.38,1.11,0.92,1.35,0

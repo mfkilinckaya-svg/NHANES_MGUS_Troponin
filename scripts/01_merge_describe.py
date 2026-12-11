@@ -12,8 +12,8 @@ def cat3(fs, cyc=None):
     return pd.concat(out, ignore_index=True)
 CY=["1999-2000","2001-2002","2003-2004"]
 mg  = cat3(["SSMGMS_A","SSMGMS_B","SSMGMS_C"], CY)
-dem = cat3(["DEMO","DEMO_B","DEMO_C"])[["SEQN","RIAGENDR","RIDAGEYR","RIDRETH1","SDMVPSU","SDMVSTRA","WTMEC2YR","DMDEDUC2","INDFMPIR"]]
-trp = rd("SSTROP_A").drop(columns=["WTSSCB4Y"])
+dem = cat3(["DEMO","DEMO_B","DEMO_C"])[["SEQN","RIAGENDR","RIDAGEYR","RIDRETH1","SDMVPSU","SDMVSTRA","WTMEC2YR","WTMEC4YR","DMDEDUC2","INDFMPIR"]]
+trp = rd("SSTROP_A")
 bnp = rd("SSBNP_A")[["SEQN","SSBNP","SSPRIS"]].rename(columns={"SSPRIS":"PRIS_BNP"})
 crd = rd("SSCARD_A")[["SEQN","SSCYST","SSB2M"]]
 cr  = pd.concat([rd("LAB18")[["SEQN","LBXSCR"]], rd("L40_B")[["SEQN","LBDSCR"]].rename(columns={"LBDSCR":"LBXSCR"}), rd("L40_C")[["SEQN","LBXSCR"]]])
@@ -67,7 +67,10 @@ for i in list(range(1,10))+["A","B"]:
 d["mprot"]=d.SSMSMAX.fillna(0)
 d["flc_abn"]=((d.SSMSFLC<0.26)|(d.SSMSFLC>1.65)).astype(int)
 # 6-year surplus weight
-d["w6"]=d.WTSSCB2Y/3
+d["w6"] = np.where(d.cycle.isin(CY[:2]), d.WTSSCB4Y * 2/3, d.WTSSCB2Y / 3)
+d["wmec"] = np.where(d.cycle.isin(CY[:2]), d.WTMEC4YR * 2/3, d.WTMEC2YR / 3)
+assert d.loc[d.WTSSCB2Y.notna(), "w6"].notna().all()
+assert (d.w6.dropna() > 0).all()
 bm={"SSTNT":"hs-cTnT (Roche)","SSTNIA":"hs-cTnI (Abbott)","SSTNIS":"hs-cTnI (Siemens)","SSTNIO":"hs-cTnI (Ortho)","SSBNP":"NT-proBNP"}
 for v in bm:
     pos=d[v][d[v]>0]; fl=pos.min()/2 if len(pos) else 0.01
@@ -86,7 +89,7 @@ p("## Flow"); [p(f"- {k}: {v}") for k,v in flow.items()]
 p("\n## Classification by cycle (n, unweighted %)")
 p(pd.crosstab(d.cycle,d.grp,margins=True).to_markdown())
 ww=d.dropna(subset=["w6"])
-p("\nWeighted prevalence (surplus cardiac-biomarker weight /3, n with weight=%d):"%len(ww))
+p("\nWeighted prevalence (combined 6-year surplus cardiac-biomarker weight, n with weight=%d):"%len(ww))
 for g in ["MGIP","MGUS"]: p(f"- {g}: {np.average(ww.grp==g,weights=ww.w6)*100:.1f}%")
 def mq(s): s=s.dropna(); return f"{s.median():.2f} ({s.quantile(.25):.2f}–{s.quantile(.75):.2f})" if len(s) else ""
 p("\n## Characteristics by group")

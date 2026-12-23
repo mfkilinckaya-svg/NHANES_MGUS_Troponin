@@ -1,6 +1,6 @@
 # Cardiac biomarkers and mortality in adults with mass spectrometry-detected monoclonal gammopathy
 
-Analysis code for the revised manuscript intended for Medicina Clínica. NHANES 1999–2004 participants aged 40 years or older; mortality linkage through 2019.
+Analysis code for the revised manuscript. NHANES 1999–2004 participants aged 40 years or older; mortality linkage through 2019.
 
 ## Current version — 11 December 2026
 
@@ -40,4 +40,4 @@ Some exploratory rare-cause mortality models (diabetes and kidney disease) showe
 
 ## License
 
-MIT for code (LICENSE). Raw and participant-level derived data are excluded. Repository visibility remains private.
+MIT for code (LICENSE). Raw and participant-level derived data are excluded.
